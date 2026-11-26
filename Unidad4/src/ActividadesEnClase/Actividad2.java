@@ -1,0 +1,16 @@
+package ActividadesEnClase;
+
+public class Actividad2 {
+    public static void main(String[] args) {
+    String [] horario1 = {
+        {"Lunes:","ENTORNO DE DESARROLLO", "LENUAJE DE MARCAS", "BASE DE DATOS", "SISTEMAS INFORMATICOS", "SISTEMAS INFORMATICOS", "PROGRAMACION"},
+        {"Martes:","SISTEMAS INFORMATICOS", "DIGITALIZACION", "IPPE", "SOSTENIBILIDAD", "PROGRAMACION", "PROGRAMACION"},
+        {"MIERCOLES:" "PROGRAMACION", "PROGRAMACION", "IPPE", "BASE DE DATOS", "BASE DE DATOS", "PROGRAMACION"},
+        {"JUEVES:" "LENUAJE DE MARCAS", "LENUAJE DE MARCAS", "BASE DE DATOS","BASE DE DATOS", "PROGRAMACION", "PROGRAMACION"},
+        {"VIERNES:" "SISTEMAS INFORMATICOS", "SISTEMAS INFORMATICOS", "BASE DE DATOS", "PROGRAMACION", "PROGRAMACION", IPPE"}
+    };
+    }
+    public static void imprimeHorario(String[][] horario){
+
+}
+}

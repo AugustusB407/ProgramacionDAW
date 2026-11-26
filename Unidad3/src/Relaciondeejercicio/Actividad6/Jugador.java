@@ -15,6 +15,14 @@ public class Jugador {
         return carta;
     }
 
+    public String getNombre() {
+        return nombre;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
     // Le asigna una carta nueva
     public void setCarta(Carta carta) {
         this.carta = carta;
