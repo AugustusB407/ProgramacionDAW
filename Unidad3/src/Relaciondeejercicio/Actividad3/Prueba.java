@@ -18,7 +18,7 @@ public class Prueba {
         Empleado e = new Empleado(100, "87654321B", "Marta", "600111222", "Calle Sol", "Madrid", "7");
 
         // Relaciones N:N con atributos propios
-        Vende vende = new Vende(s, p, 39.9);
+        Vende vende = new Vende(s, p, 0);
         Trabaja trabaja = new Trabaja(e, s, "9-17", "Lunes");
 
         // Mostramos todo
