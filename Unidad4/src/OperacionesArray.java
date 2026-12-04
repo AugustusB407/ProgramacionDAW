@@ -1,5 +1,5 @@
 public class OperacionesArray {
-    public static void imprimeVector(int[] vector[]){
+    public static void imprimeVector(int[] vector){
         IO.print("Vector copiado: ");
         for(int i=0;i<vector.length;i++){
             System.out.print(vector[i]+ ", ");
@@ -39,7 +39,28 @@ public class OperacionesArray {
             if (vector[i] ==buscar){contador++;}
         }
         //Crear el nuevo vector
-        int []
+        int [] vector3 = new int [vector.length-contador];
+        int j = 0; //Recorrer vector3
+        for (int i = 0; i<vector.length; i++){
+            if (vector[i]!= buscar){
+                vector3[j]=vector[i];
+                j++;
+
+            }
+        }
+        imprimeVector(vector3);
+
+        //Actividad : Insertar un numero en un posicion concreta
+        //Ejemplo: original: {1,2,3}, imsertar 4 en la posicion 1, resultado: {1,4,2,3}
+        //Ejemplo: original: {1,2,3}, imsertar 4 en la posicion 5, resultado: {1,2,3,0,0,4}
+
+        int tamanio = 0;
+        int posicion = 1;
+        if(posicion<vector.length){
+            tamanio =vector.length;
+
+        }
+
 
     }
 }
