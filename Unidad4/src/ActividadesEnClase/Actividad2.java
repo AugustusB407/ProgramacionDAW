@@ -13,13 +13,17 @@ public class Actividad2 {
     }
     public static void main(String[] args) {
     String [][] horario1 = {
-        {"Lunes:","ENTORNO DE DESARROLLO", "LENUAJE DE MARCAS", "BASE DE DATOS", "SISTEMAS INFORMATICOS", "SISTEMAS INFORMATICOS", "PROGRAMACION"},
-        {"Martes:","SISTEMAS INFORMATICOS", "DIGITALIZACION", "IPPE", "SOSTENIBILIDAD", "PROGRAMACION", "PROGRAMACION"},
-        {"MIERCOLES:","PROGRAMACION", "PROGRAMACION", "IPPE", "BASE DE DATOS", "BASE DE DATOS", "PROGRAMACION"},
-        {"JUEVES:", "LENUAJE DE MARCAS", "LENUAJE DE MARCAS", "BASE DE DATOS","BASE DE DATOS", "PROGRAMACION", "PROGRAMACION"},
-        {"VIERNES:", "SISTEMAS INFORMATICOS", "SISTEMAS INFORMATICOS", "BASE DE DATOS", "PROGRAMACION", "PROGRAMACION", "IPPE"}
+        {       "Lunes",              "Martes",             "Miercoles",            "Jueves",                  "Viernes"},
+        {"ENTORNO DE DESARROLLO", "SISTEMAS INFROMATICOS",  "PROGRAMACION",     "LENGUAJE DE MARCAS",     "SISTEMAS INFORMATICOS"   },
+        {"LENUAJE DE MARCAS",     "DIGITALIZACION",         "PROGRAMACION",     "LENGUAJE DE MARCAS",     "SISTEMAS INFORMATICOS"   },
+        {"BASE DE DATOS",         "IPE",                    "IPPE",             "BASE DE DATOS",          "BASE DE DATOS"           },
+        {"RECREO",                "RECREO",                 "RECREO",           "RECREO",                 "RECREO"                  },
+        {"SISTEMAS INFROMATICOS", "SOSTENIBILIDAD",         "BASE DE DATOS",    "BASE DE DATOS",          "ENTORNO DE DESARROLLO"   },
+        {"SISTEMAS INFROMATICOS", "PROGRAMACION",           "BASE DE DATOS",    "PROGRAMACION",           "ENTORNO DE DESARROLLO"   },    
+        {"PROGRAMACION",          "PROGRAMACION",           "PROGRAMACION",     "PROGRAMACION",           "IPPE"                    },
     };
     imprimeHorario(horario1);
     }
 
 }
+    
