@@ -30,7 +30,7 @@ public class Baraja {
     }
 
     // Intercambia dos posiciones al azar varias veces para mezclar
-   private final Random rand = new Random();
+    private final Random rand = new Random();
 // Método para barajar las cartas
 public void barajar() {
     for (int i = cartas.length - 1; i > 0; i--) {
