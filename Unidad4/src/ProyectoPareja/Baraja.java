@@ -10,7 +10,7 @@ public class Baraja {
     private int siguienteCarta;
 
     // Constructor por defecto: crea las 52 cartas y las baraja
-    public Baraja() {
+    public Baraja() {// Inicializa el array de cartas y la posición de la siguiente carta
         cartas = new carta[52];
         siguienteCarta = 0;
 
@@ -30,18 +30,19 @@ public class Baraja {
     }
 
     // Intercambia dos posiciones al azar varias veces para mezclar
-    public void barajar() {
-        Random rand = new Random();
-        for (int i = 0; i < 52; i++) {
-            int pos1 = rand.nextInt(cartas.length);
-            int pos2 = rand.nextInt(cartas.length);
+   private final Random rand = new Random();
+// Método para barajar las cartas
+public void barajar() {
+    for (int i = cartas.length - 1; i > 0; i--) {
+        int j = rand.nextInt(i + 1);
 
-            carta temp = cartas[pos1];
-            cartas[pos1] = cartas[pos2];
-            cartas[pos2] = temp;
-        }
-        siguienteCarta = 0;
+        carta temporal = cartas[i];
+        cartas[i] = cartas[j];
+        cartas[j] = temporal;
     }
+
+    siguienteCarta = 0;
+}
 
     // Devuelve la siguiente carta disponible del mazo
     public carta repartirCarta() {
