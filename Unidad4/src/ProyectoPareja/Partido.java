@@ -3,58 +3,95 @@ package ProyectoPareja;
 import java.util.Scanner;
 
 public class Partido {
+    private Baraja baraja;
+
+    public Partido() {
+        baraja = new Baraja();
+    }
+
     public static void main(String[] args) {
         Scanner entrada = new Scanner(System.in);
+        Partido partida = new Partido();
 
         System.out.print("Introduce tu nombre: ");
         String nombre = entrada.nextLine();
 
         Jugador jugador = new Jugador(nombre);
         Jugador crupier = new Jugador("Crupier");
-        Baraja baraja = new Baraja();
+        
+        int dinero = 100;
+        String seguir = "s";
 
-        // Reparto inicial: 2 cartas para cada uno
-        jugador.recibirCarta(baraja.repartirCarta());
-        jugador.recibirCarta(baraja.repartirCarta());
-        crupier.recibirCarta(baraja.repartirCarta());
-        crupier.recibirCarta(baraja.repartirCarta());
+        while (dinero > 0 && seguir.equalsIgnoreCase("s")) {
+            System.out.println("\n--- NUEVA PARTIDA (Dinero: " + dinero + "€) ---");
 
-        // Turno del jugador
-        while (jugador.calcularPuntos() < 21) {
+            jugador.vaciarMano();
+            crupier.vaciarMano();
+            partida.baraja.barajar();
+
+            int apuesta = 0;
+            while (apuesta <= 0 || apuesta > dinero) {
+                System.out.print("\nTienes " + dinero + "€. ¿Cuánto apuestas?: ");
+                apuesta = Integer.parseInt(entrada.nextLine());
+            }
+
+            jugador.recibirCarta(partida.baraja.repartirCarta());
+            jugador.recibirCarta(partida.baraja.repartirCarta());
+            crupier.recibirCarta(partida.baraja.repartirCarta());
+            crupier.recibirCarta(partida.baraja.repartirCarta());
+
+            while (jugador.calcularPuntos() < 21) {
+                jugador.mostrarMano();
+                System.out.print("¿Quieres carta (c) o plantarte (p)?: ");
+                String opcion = entrada.nextLine();
+
+                if (opcion.equalsIgnoreCase("p")) {
+                    break;
+                } else if (opcion.equalsIgnoreCase("c")) {
+                    jugador.recibirCarta(partida.baraja.repartirCarta());
+                }
+            }
+
+            while (crupier.calcularPuntos() < 17 && !jugador.seHaPasado()) {
+                crupier.recibirCarta(partida.baraja.repartirCarta());
+            }
+
+            System.out.println("\n--- RESULTADO ---");
             jugador.mostrarMano();
-            System.out.print("¿Quieres carta (c) o plantarte (p)?: ");
-            String opcion = entrada.nextLine();
+            crupier.mostrarMano();
+            System.out.println();
 
-            if (opcion.equalsIgnoreCase("p")) {
-                break;
-            } else if (opcion.equalsIgnoreCase("c")) {
-                jugador.recibirCarta(baraja.repartirCarta());
+            int puntosJugador = jugador.calcularPuntos();
+            int puntosCrupier = crupier.calcularPuntos();
+
+            if (jugador.seHaPasado()) {
+                System.out.println("Te has pasado de 21. Gana el crupier.");
+                dinero -= apuesta;
+            } else if (crupier.seHaPasado() || puntosJugador > puntosCrupier) {
+                System.out.println("¡Gana " + jugador.getNombre() + "!");
+                dinero += apuesta;
+            } else if (puntosJugador == puntosCrupier) {
+                if (jugador.getNumCartas() < crupier.getNumCartas()) {
+                    System.out.println("Empate a puntos, pero ganas tú por tener menos cartas.");
+                    dinero += apuesta;
+                } else {
+                    System.out.println("Empate a puntos, gana el crupier.");
+                    dinero -= apuesta;
+                }
             } else {
-                System.out.println("Escribe 'c' o 'p'.");
+                System.out.println("Gana el crupier.");
+                dinero -= apuesta;
+            }
+
+            if (dinero > 0) {
+                System.out.print("\nTienes " + dinero + "€. ¿Jugar otra vez? (s/n): ");
+                seguir = entrada.nextLine();
+            } else {
+                System.out.println("\nTe has quedado sin dinero.");
             }
         }
 
-        // Turno del crupier (pide hasta tener al menos 17 puntos)
-        while (crupier.calcularPuntos() < 17 && !jugador.seHaPasado()) {
-            crupier.recibirCarta(baraja.repartirCarta());
-        }
-
-        // Mostrar resultados
-        System.out.println("\n--- RESULTADO FINAL ---");
-        jugador.mostrarMano();
-        crupier.mostrarMano();
-
-        System.out.println();
-        if (jugador.seHaPasado()) {
-            System.out.println("Te has pasado de 21. Gana el crupier.");
-        } else if (crupier.seHaPasado() || jugador.calcularPuntos() > crupier.calcularPuntos()) {
-            System.out.println("¡Felicidades! Gana " + jugador.getNombre() + ".");
-        } else if (jugador.calcularPuntos() == crupier.calcularPuntos()) {
-            System.out.println("Empate.");
-        } else {
-            System.out.println("Gana el crupier.");
-        }
-
+        System.out.println("Fin del juego.");
         entrada.close();
     }
 }

@@ -13,11 +13,19 @@ public class Jugador {
         return nombre;
     }
 
+    public int getNumCartas() {
+        return numCartas;
+    }
+
     public void recibirCarta(Carta nuevaCarta) {
         if (numCartas < mano.length) {
             mano[numCartas] = nuevaCarta;
             numCartas++;
         }
+    }
+
+    public void vaciarMano() {
+        numCartas = 0;
     }
 
     public int calcularPuntos() {
@@ -31,7 +39,6 @@ public class Jugador {
             }
         }
 
-        // Si se pasa de 21 y tiene ases, cada As pasa a valer 1 (se restan 10)
         while (total > 21 && ases > 0) {
             total -= 10;
             ases--;
