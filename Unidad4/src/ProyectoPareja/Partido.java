@@ -103,21 +103,21 @@ public class Partido {
             // Comprobamos quién gana.
             if (jugador.seHaPasado()) {
                 System.out.println("Te has pasado de 21. Gana el crupier.");
-                dinero -= apuesta;
+                dinero = dinero - apuesta;
             } else if (crupier.seHaPasado() || puntosJugador > puntosCrupier) {
                 System.out.println("¡Gana " + jugador.getNombre() + "!");
-                dinero += apuesta;
+                dinero = dinero + apuesta;
             } else if (puntosJugador == puntosCrupier && jugador.getNumCartas() < crupier.getNumCartas()) {
                 System.out.println("Ganas tú por tener menos cartas.");
-                dinero += apuesta;
+                dinero = dinero + apuesta;
             } else {
                 System.out.println("Gana el crupier.");
-                dinero -= apuesta;
+                dinero = dinero - apuesta;
             }
 
             // Preguntamos si quiere volver a jugar.
             if (dinero > 0) {
-                System.out.print("¿Quieres jugar otra vez? (s/n): ");
+                System.out.println("¿Quieres jugar otra vez? (s/n): ");
                 seguir = entrada.nextLine();
             } else {
                 // La partida termina si ya no le queda dinero.
