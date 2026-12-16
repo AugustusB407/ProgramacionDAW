@@ -1,4 +1,3 @@
-
 package ProyectoPareja;
 
 import java.util.Random;
@@ -11,7 +10,7 @@ public class Baraja {
     // Indica qué carta toca repartir.
     private int siguienteCarta = 0;
 
-    // Prepara las 52 cartas y las mezcla.
+    // Prepara las 52 cartas.
     public Baraja() {
         // Los cuatro palos de la baraja.
         String[] palos = {"Corazones", "Diamantes", "Tréboles", "Picas"};
@@ -25,11 +24,9 @@ public class Baraja {
         for (int i = 0; i < palos.length; i++) {
             for (int j = 0; j < figuras.length; j++) {
                 cartas[posicion] = new Carta(palos[i], figuras[j], valores[j]);
-                posicion = posicion + 1;
+                posicion++;
             }
         }
-
-        barajar();
     }
 
     // Cambia las cartas de orden y prepara la baraja para repartir.
@@ -49,9 +46,7 @@ public class Baraja {
 
     // Da la siguiente carta de la baraja.
     public Carta repartirCarta() {
-        Carta carta = cartas[siguienteCarta];
-        // Avanza para que la próxima vez se reparta otra carta.
-        siguienteCarta = siguienteCarta + 1;
-        return carta;
+        // Devuelve la carta actual y avanza el contador para la siguiente.
+        return cartas[siguienteCarta++];
     }
 }

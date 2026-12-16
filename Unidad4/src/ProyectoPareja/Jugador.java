@@ -1,4 +1,3 @@
-
 package ProyectoPareja;
 
 // Guarda las cartas y los puntos de un jugador.
@@ -31,8 +30,7 @@ public class Jugador {
     public void recibirCarta(Carta carta) {
         if (numCartas < 11) {
             // Guarda la carta en la siguiente posición libre.
-            mano[numCartas] = carta;
-            numCartas = numCartas + 1;
+            mano[numCartas++] = carta;
         }
     }
 
@@ -45,21 +43,21 @@ public class Jugador {
     // Calcula los puntos, contando el as como 1 si hace falta.
     public int calcularPuntos() {
         int puntos = 0;
-        // Guarda cuántos ases hay para poder cambiar su valor si es necesario.
+        // Guarda cuántos ases valen 11 y pueden cambiar a 1 si hace falta.
         int ases = 0;
 
         // Suma los puntos de las cartas que tiene el jugador.
         for (int i = 0; i < numCartas; i++) {
-            puntos = puntos + mano[i].getValor();
-            if (mano[i].esAs()) {
-                ases = ases + 1;
+            puntos += mano[i].getValor();
+            if (mano[i].getValor() == 11) {
+                ases++;
             }
         }
 
         // Si hay más de 21 puntos, cada as puede bajar de 11 a 1.
         while (puntos > 21 && ases > 0) {
-            puntos = puntos - 10;
-            ases = ases - 1;
+            puntos -= 10;
+            ases--;
         }
         return puntos;
     }
@@ -72,7 +70,7 @@ public class Jugador {
 
     // Muestra las cartas y los puntos del jugador.
     public void mostrarMano() {
-        System.out.println("\nCartas de " + nombre + ":");
+        System.out.println("Cartas de " + nombre + ":");
         // Muestra cada carta que tiene en la mano.
         for (int i = 0; i < numCartas; i++) {
             System.out.println("- " + mano[i]);

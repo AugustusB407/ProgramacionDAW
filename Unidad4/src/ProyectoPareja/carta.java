@@ -1,4 +1,3 @@
-
 package ProyectoPareja;
 
 // Guarda la información de una carta.
@@ -20,13 +19,16 @@ public class Carta {
 
     // Devuelve los puntos que vale la carta.
     public int getValor() {
-
         return valor;
+    }
+
+    // Cambia el valor de esta carta. Se usa para elegir si un As vale 1 o 11.
+    public void setValor(int valor) {
+        this.valor = valor;
     }
 
     // Indica si la carta es un as.
     public boolean esAs() {
-
         return figura.equals("As");
     }
 
