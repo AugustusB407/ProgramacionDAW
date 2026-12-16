@@ -32,6 +32,17 @@ public class Carta {
         return figura.equals("As");
     }
 
+    // Devuelve el palo de la carta.
+    public String getPalo() {
+        return palo;
+    }
+
+    // Devuelve la figura de la carta.
+    public String getFigura() {
+        return figura;
+    }
+    
+
     // Devuelve el nombre de la carta para mostrarlo en pantalla.
     @Override
     public String toString() {

@@ -46,7 +46,9 @@ public class Baraja {
 
     // Da la siguiente carta de la baraja.
     public Carta repartirCarta() {
+        Carta carta = cartas[siguienteCarta];
         // Devuelve la carta actual y avanza el contador para la siguiente.
-        return cartas[siguienteCarta++];
+        siguienteCarta = siguienteCarta + 1;
+        return carta;
     }
 }

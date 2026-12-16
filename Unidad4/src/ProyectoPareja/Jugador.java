@@ -30,7 +30,8 @@ public class Jugador {
     public void recibirCarta(Carta carta) {
         if (numCartas < 11) {
             // Guarda la carta en la siguiente posición libre.
-            mano[numCartas++] = carta;
+            mano[numCartas] = carta;
+            numCartas = numCartas + 1;
         }
     }
 
@@ -40,25 +41,15 @@ public class Jugador {
         numCartas = 0;
     }
 
-    // Calcula los puntos, contando el as como 1 si hace falta.
+    // Suma los puntos de las cartas que tiene el jugador.
     public int calcularPuntos() {
         int puntos = 0;
-        // Guarda cuántos ases valen 11 y pueden cambiar a 1 si hace falta.
-        int ases = 0;
 
         // Suma los puntos de las cartas que tiene el jugador.
         for (int i = 0; i < numCartas; i++) {
-            puntos += mano[i].getValor();
-            if (mano[i].getValor() == 11) {
-                ases++;
-            }
+            puntos = puntos + mano[i].getValor();
         }
 
-        // Si hay más de 21 puntos, cada as puede bajar de 11 a 1.
-        while (puntos > 21 && ases > 0) {
-            puntos -= 10;
-            ases--;
-        }
         return puntos;
     }
 
